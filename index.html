@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YourBrand • Sleek Starter</title>
+  <meta name="description" content="A modern, responsive one‑page site. No frameworks — plain HTML, CSS & JS." />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --border: #e2e8f0; /* slate-200 */
+      --card: #ffffff;
+      --elev: 0 8px 24px rgba(15, 23, 42, .08);
+      --radius-xl: 1.25rem;
+      --radius-2xl: 1.5rem;
+      --ring: rgba(15, 23, 42, .2);
+    }
+    html{scroll-behavior:smooth}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1120px;margin-inline:auto;padding:0 1rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.25rem;border:1px solid var(--text);border-radius:1.25rem;background:var(--text);color:#fff;font-weight:700;box-shadow:var(--elev);transition:.2s}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .btn.outline{background:#fff;color:var(--text);border-color:var(--border);box-shadow:none}
+    header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:1.25rem;letter-spacing:.2px}
+    .brand svg{width:24px;height:24px}
+    .links{display:none;gap:1.25rem}
+    .links a{font-weight:600;font-size:.95rem;opacity:.9}
+    .menu-btn{display:inline-flex;border:1px solid var(--border);border-radius:.75rem;padding:.5rem;background:#fff}
+    @media(min-width:768px){
+      .links{display:flex}
+      .menu-btn{display:none}
+    }
+    .mobile{display:none;border-top:1px solid var(--border);background:#fff}
+    .mobile a, .mobile .btn{display:block}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .blob{pointer-events:none;position:absolute;left:-160px;top:-160px;width:420px;height:420px;background:linear-gradient(45deg,#c7d2fe,#e9d5ff);filter:blur(80px);opacity:.7;border-radius:50%}
+    .hero-grid{display:grid;gap:2.5rem;align-items:center;padding:5rem 0}
+    @media(min-width:1024px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:0 0 1rem;font-weight:900}
+    .lead{font-size:1.125rem;color:var(--muted);max-width:60ch}
+    .hero-cta{display:flex;flex-direction:column;gap:.75rem;margin-top:.75rem}
+    @media(min-width:480px){.hero-cta{flex-direction:row}}
+    .kv{position:relative}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--elev)}
+    .kv .frame{aspect-ratio:4/3;padding:1rem}
+    .kv .note{position:absolute;right:-18px;bottom:-18px;background:#fff;border:1px solid var(--border);border-radius:1rem;box-shadow:var(--elev);padding:.6rem .8rem;font-size:.9rem;display:flex;gap:.5rem;align-items:center}
+
+    /* Sections */
+    section{padding:4.5rem 0}
+    .section-head{text-align:center;margin-bottom:2.5rem}
+    .section-head h2{font-size:clamp(1.5rem,3.3vw,2.25rem);margin:.25rem 0 0}
+    .muted{color:var(--muted)}
+
+    /* Features */
+    .grid{display:grid;gap:1rem}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    @media(max-width:1023.98px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:639.98px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+    .feature{padding:1rem;border-radius:var(--radius-xl)}
+    .feature h3{margin:.25rem 0 .25rem;font-size:1.05rem}
+    .icon{display:inline-grid;place-items:center;border:1px solid var(--border);border-radius:1rem;padding:.5rem;width:40px;height:40px}
+
+    /* Pricing */
+    .pricing{background:linear-gradient(#fff,#f8fafc);border-top:1px solid var(--border)}
+    .tiers{display:grid;gap:1rem}
+    @media(min-width:768px){.tiers{grid-template-columns:repeat(3,1fr)}}
+    .tier{padding:.5rem;border-radius:var(--radius-2xl)}
+    .tier .inner{padding:1rem 1rem 1.25rem}
+    .price{display:flex;align-items:baseline;gap:.35rem}
+    .price strong{font-size:2rem}
+    .highlight{outline:2px solid var(--text)}
+
+    /* FAQ */
+    .faqs{display:grid;gap:1rem}
+    @media(min-width:768px){.faqs{grid-template-columns:repeat(2,1fr)}}
+
+    /* Contact */
+    form{display:grid;gap:.85rem}
+    .row{display:grid;gap:.85rem}
+    @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+    input, textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.9rem;font:inherit}
+    textarea{min-height:140px;resize:vertical}
+    input:focus, textarea:focus{outline:2px solid var(--ring)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:2.25rem 0}
+    .foot{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="YourBrand home">
+        <!-- Sparkle icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>YourBrand</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn" style="padding:.6rem 1rem">Get Started</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <!-- menu icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="mobileNav" class="mobile" hidden>
+      <div class="container" style="padding:1rem 0;display:grid;gap:.75rem">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <h1>Launch a sleek website in minutes.</h1>
+        <p class="lead">A modern, responsive starter you can customize for startups, portfolios, or products — crafted with plain HTML, CSS, and a sprinkle of JS.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#pricing" aria-label="Start free">
+            <!-- rocket icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15a3 3 0 0 0 4 4l2-2 5-5a6 6 0 0 0-8.49-8.49l-5 5-2 2a3 3 0 0 0 4 4l2-2"/><path d="M15 9l6 6"/></svg>
+            Start free
+          </a>
+          <a class="btn outline" href="#features">Live demo</a>
+        </div>
+        <ul class="muted" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.75rem;padding:0;list-style:none">
+          <li>✔️ No code</li>
+          <li>✔️ SEO‑ready</li>
+          <li>✔️ Fully responsive</li>
+          <li>✔️ Clean design</li>
+        </ul>
+      </div>
+      <div class="kv">
+        <div class="card frame" aria-label="Product frame">
+          <div style="height:100%;display:grid;place-items:center;border-radius:1rem;border:1px dashed var(--border)">
+            <div style="text-align:center">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline:auto .5rem;display:block"><path d="M4.5 16.5l15-9"/><path d="M4.5 7.5h15v9h-15z"/></svg>
+              <p style="font-weight:700;margin:.5rem 0 0">Drop your product screenshot here</p>
+              <p class="muted" style="font-size:.95rem">Replace this card with an image, video, or animation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note" role="status">
+          <!-- shield icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Secure by design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="muted">Swap copy, plug in your brand, and ship.</p>
+        <h2>Everything you need</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Blazing fast</h3>
+          <p class="muted">Optimized layout with minimal overhead.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Best practices</h3>
+          <p class="muted">Accessible, semantic markup throughout.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4 4 .6-3 3 .7 4.4-3.7-2-3.7 2 .7-4.4-3-3 4-.6 2-4z"/></svg>
+          </div>
+          <h3>Beautiful defaults</h3>
+          <p class="muted">Clean, modern design you can theme.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a3 3 0 0 0 4 4l2-2 5-5a6 6 0 0 0-8.49-8.49l-5 5-2 2a3 3 0 0 0 4 4l2-2"/><path d="M15 9l6 6"/></svg>
+          </div>
+          <h3>Ready to launch</h3>
+          <p class="muted">Hero, features, pricing, FAQ, contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-head">
+        <p class="muted">Choose a plan that grows with you.</p>
+        <h2>Simple, transparent pricing</h2>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="card inner">
+            <p class="muted" style="margin:0 0 .35rem">Starter</p>
+            <div class="price"><strong>$0</strong><span class="muted">/mo</span></div>
+            <ul class="muted" style="padding-left:1rem;margin:.5rem 0 1rem">
+              <li>1 project</li>
+              <li>Basic analytics</li>
+              <li>Email support</li>
+            </ul>
+            <a class="btn" href="#contact">Get started</a>
+          </div>
+        </div>
+        <div class="tier highlight">
+          <div class="card inner">
+            <p class="muted" style="margin:0 0 .35rem">Pro</p>
+            <div class="price"><strong>$19</strong><span class="muted">/mo</span></div>
+            <ul class="muted" style="padding-left:1rem;margin:.5rem 0 1rem">
+              <li>Unlimited projects</li>
+              <li>Advanced analytics</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn" href="#contact">Upgrade now</a>
+          </div>
+        </div>
+        <div class="tier">
+          <div class="card inner">
+            <p class="muted" style="margin:0 0 .35rem">Business</p>
+            <div class="price"><strong>$49</strong><span class="muted">/mo</span></div>
+            <ul class="muted" style="padding-left:1rem;margin:.5rem 0 1rem">
+              <li>Team seats</li>
+              <li>SAML/SSO</li>
+              <li>Dedicated manager</li>
+            </ul>
+            <a class="btn" href="#contact">Contact sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="muted">Quick answers to common questions.</p>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faqs">
+        <div class="card" style="padding:1rem">
+          <h3 style="margin:.25rem 0">Can I use this template commercially?</h3>
+          <p class="muted">Yes. Customize and use it for your own projects or clients.</p>
+        </div>
+        <div class="card" style="padding:1rem">
+          <h3 style="margin:.25rem 0">Is dark mode included?</h3>
+          <p class="muted">The layout is theme‑ready. You can add a toggle easily.</p>
+        </div>
+        <div class="card" style="padding:1rem">
+          <h3 style="margin:.25rem 0">How do I deploy?</h3>
+          <p class="muted">Export as a static site or host the single file anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="grid" style="gap:2rem;grid-template-columns:1fr;align-items:start">
+        <div>
+          <h2 style="font-size:clamp(1.5rem,3.3vw,2.25rem);margin:0">Get in touch</h2>
+          <p class="muted" style="margin:.25rem 0 0">Tell us about your project. We usually reply within 1 business day.</p>
+          <ul class="muted" style="margin:1rem 0 0;padding-left:1rem">
+            <li>✉️ support@yourbrand.com</li>
+            <li>📍 Anywhere, Earth</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:1rem;border-radius:var(--radius-2xl)">
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <div>
+                <label for="first" class="muted" style="display:block;margin-bottom:.35rem">First name</label>
+                <input id="first" name="first" required />
+              </div>
+              <div>
+                <label for="last" class="muted" style="display:block;margin-bottom:.35rem">Last name</label>
+                <input id="last" name="last" required />
+              </div>
+            </div>
+            <div>
+              <label for="email" class="muted" style="display:block;margin-bottom:.35rem">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div>
+              <label for="msg" class="muted" style="display:block;margin-bottom:.35rem">Message</label>
+              <textarea id="msg" name="msg" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send message</button>
+            <p id="formNote" class="muted" style="margin:.5rem 0 0;display:none">Thanks! This demo form doesn’t actually send email, but your data validated ✅</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <p class="muted">© <span id="year"></span> YourBrand. All rights reserved.</p>
+      <nav style="display:flex;gap:1rem" aria-label="Footer">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+        <a href="#contact" class="muted">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileNav');
+    btn.addEventListener('click', () => {
+      const isHidden = mobile.hasAttribute('hidden');
+      if (isHidden) { mobile.removeAttribute('hidden'); } else { mobile.setAttribute('hidden',''); }
+    });
+
+    // Close mobile on link click
+    mobile.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') mobile.setAttribute('hidden','');
+    });
+
+    // Smooth-scroll highlight (optional): update hash without jump handled by CSS scroll-behavior
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if (el) {
+        history.replaceState(null, '', id);
+      }
+    });
+
+    // Demo contact form validation
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      document.getElementById('formNote').style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
